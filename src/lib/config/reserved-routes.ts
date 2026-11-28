@@ -8,6 +8,7 @@
 export const RESERVED_ROUTES = new Set([
   // Static pages
   'about',
+  'resume',
   'categories',
   'tags',
   'friends',

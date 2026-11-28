@@ -1,70 +1,166 @@
 ---
+import Carousel from '@components/about/Carousel.astro';
+import ExperienceTimeline from '@components/about/ExperienceTimeline.astro';
 import GithubContributions from '@components/about/GithubContributions.tsx';
+import ProfileHeader from '@components/about/ProfileHeader.astro';
+import SectionHeading from '@components/about/SectionHeading.astro';
+import SkillEvidence from '@components/about/SkillEvidence.astro';
+import TerminalIntro from '@components/about/TerminalIntro.astro';
 import HomeSider from '@components/layout/HomeSider.astro';
 import Cover from '@components/ui/cover/Cover.astro';
 import { CONTENT_PADDING } from '@constants/layout';
+import { Routes } from '@constants/router';
 import { seoConfig } from '@constants/site-config';
 import Layout from '@layouts/Layout.astro';
 import TwoColumnLayout from '@layouts/TwoColumnLayout.astro';
+import { buildCategoryPath } from '@lib/content';
+import { getPostSlug } from '@lib/content/locale';
+import { getPostsByCategory, getSortedPosts } from '@lib/content/posts';
+import { hasEvidence, skillEvidence } from '@lib/resume/skill-evidence';
+import { routeBuilder } from '@lib/route';
+import type { Resume } from 'types/resume';
+import resumeData from '../data/resume.yaml';
+
+const resume = resumeData as unknown as Resume;
+const featured = resume.projects.filter((p) => p.featured);
+const chip = 'rounded-md border border-border bg-primary/10 px-2 py-0.5 text-xs text-foreground';
+
+const writeupEvents = ['RAIT-CTF 2026 Finals', 'BSides Mumbai CTF', 'Xploitathon CTF'];
+const writeups = new Map(
+  await Promise.all(
+    writeupEvents.map(
+      async (name) =>
+        [name, { count: (await getPostsByCategory(name)).length, href: buildCategoryPath(['Writeups', name]) }] as const,
+    ),
+  ),
+);
+const achievements = resume.achievements.map((a) => ({ ...a, writeups: writeups.get(a.event) }));
+
+const posts = (await getSortedPosts()).map((p) => ({
+  title: p.data.title,
+  url: routeBuilder(Routes.Post, { slug: getPostSlug(p), link: p.data.link, title: p.data.title }),
+  tags: p.data.tags ?? [],
+}));
+const skillGroups = resume.skills
+  .map((g) => ({
+    group: g.group,
+    skills: g.items
+      .map((s) => ({ name: s.name, evidence: skillEvidence(s, resume.experience, resume.projects, posts) }))
+      .filter((s) => hasEvidence(s.evidence)),
+  }))
+  .filter((g) => g.skills.length > 0);
+const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-card p-4';
 ---
 
 <Layout title={`About | ${seoConfig.title}`}>
   <TwoColumnLayout>
     <Cover slot="cover" title="About Me" />
     <HomeSider slot="sider" />
-    <div class={`shadow-box bg-gradient-start mx-0 flex w-full flex-col gap-8 ${CONTENT_PADDING.standard}`}>
-      <div class="prose md:prose-sm dark:prose-invert" data-pagefind-body>
+    <div class={`shadow-box bg-gradient-start mx-0 flex w-full flex-col gap-10 ${CONTENT_PADDING.standard}`} data-pagefind-body>
+      <ProfileHeader resume={resume} />
 
-        <h2>Hey, I'm Shubh 👋</h2>
-        <p>
-          I'm a developer and cybersecurity enthusiast who loves building things and breaking them.
-          I write about development, technology, security, and the little trinkets of what I enjoy.
-        </p>
+      <TerminalIntro />
 
-        <blockquote><p>Code, Create, Repeat.</p></blockquote>
+      <p class="not-prose -mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        {
+          resume.now.items.map((i) => (
+            <span>
+              {i.label}: <span class="text-foreground">{i.text}</span>
+            </span>
+          ))
+        }
+        <a href="/weekly" class="text-primary hover:underline">More in Weekly &rarr;</a>
+      </p>
 
-        <h3>Find Me</h3>
-        <div class="not-prose flex flex-wrap gap-2 my-4">
-          <a href="https://github.com/shubh1855/">
-            <img src="https://img.shields.io/badge/GitHub-shubh1855-181717?style=for-the-badge&logo=github" alt="GitHub" />
-          </a>
-          <a href="https://www.linkedin.com/in/shubhranil-paul">
-            <img src="https://img.shields.io/badge/LinkedIn-Shubhranil_Paul-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn" />
-          </a>
-          <a href="mailto:paulshubh2005@gmail.com">
-            <img src="https://img.shields.io/badge/Email-paulshubh2005-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-          </a>
-        </div>
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Experience" />
+        <ExperienceTimeline items={resume.experience} />
+      </section>
 
-        <h3>Tech Stack</h3>
-        <div class="not-prose flex flex-wrap gap-2 my-4">
-          <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-          <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
-          <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
-          <img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black" alt="C" />
-          <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-          <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-          <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash" />
-          <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
-          <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-          <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux" />
-          <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
-          <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
-          <img src="https://img.shields.io/badge/Wireshark-1679A7?style=flat-square&logo=wireshark&logoColor=white" alt="Wireshark" />
-          <img src="https://img.shields.io/badge/Burp_Suite-FF6633?style=flat-square&logo=burpsuite&logoColor=white" alt="Burp Suite" />
-        </div>
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Selected projects" />
+        <ul class="grid grid-cols-2 gap-3 md:grid-cols-1">
+          {
+            featured.map((p) => (
+              <li class="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
+                <a href={p.url} class="font-bold text-primary hover:underline">
+                  {p.name}
+                </a>
+                <p class="text-xs leading-relaxed text-pretty text-foreground">{p.summary}</p>
+                <p class="flex-1 text-xs leading-relaxed text-pretty text-muted-foreground">{p.impact}</p>
+                <ul class="flex flex-wrap gap-1.5">
+                  {p.stack.map((s) => (
+                    <li class={chip}>{s}</li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
 
-        <h3>GitHub Stats</h3>
-        <div class="not-prose flex flex-col gap-4 my-4">
-          <a href="https://github.com/shubh1855/">
-            <img src="https://github-readme-streak-stats-rust-tau.vercel.app?user=shubh1855&theme=tokyonight&hide_border=true&date_format=%5BY%20%5DM%20" alt="GitHub Streak" loading="lazy" />
-          </a>
-        </div>
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Skills backed by work" />
+        <SkillEvidence groups={skillGroups} />
+      </section>
 
-        <h3>Contributions</h3>
-      </div>
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Achievements" />
+        <Carousel label="Achievements and community">
+          {
+            achievements.map((a) => (
+              <li class={card}>
+                <span class="text-xl font-bold text-primary">{a.rank}</span>
+                <span class="text-sm text-foreground">
+                  {a.href ?? a.writeups ? <a href={a.href ?? a.writeups?.href} class="hover:text-primary hover:underline">{a.event}</a> : a.event}
+                  {a.year && <span class="text-muted-foreground"> {a.year}</span>}
+                </span>
+                {a.note && <span class="text-xs text-muted-foreground">{a.note}</span>}
+                {a.writeups && (
+                  <span class="text-xs text-muted-foreground">
+                    {a.writeups.count} {a.writeups.count === 1 ? 'writeup' : 'writeups'}
+                  </span>
+                )}
+              </li>
+            ))
+          }
+          {
+            resume.community.map((c) => (
+              <li class={card}>
+                <span class="text-xl font-bold text-primary">{c.role}</span>
+                <span class="text-sm text-foreground">{c.org}</span>
+                <span class="text-xs leading-relaxed text-pretty text-muted-foreground">{c.detail}</span>
+              </li>
+            ))
+          }
+        </Carousel>
+      </section>
 
-      <GithubContributions client:load username="shubh1855" />
+      <section class="flex flex-col gap-4">
+        <SectionHeading title="Certificates" />
+        <Carousel label="Certificates">
+          {
+            resume.certifications.map((c) => (
+              <li class={card}>
+                {c.image && <img src={c.image} alt={c.title} loading="lazy" class="mb-1 w-full rounded-md border border-border" />}
+                <span class="text-xs text-muted-foreground">{c.issuer}</span>
+                <span class="text-sm font-bold text-foreground">{c.title}</span>
+                {c.year && <span class="text-xs text-muted-foreground">{c.year}</span>}
+                {c.verify && (
+                  <a href={c.verify} class="mt-auto text-xs text-primary hover:underline">
+                    Verify
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </Carousel>
+      </section>
+
+      <section class="flex flex-col gap-2">
+        <SectionHeading title="Commits" />
+        <GithubContributions client:visible username="shubh1855" />
+      </section>
     </div>
   </TwoColumnLayout>
 </Layout>

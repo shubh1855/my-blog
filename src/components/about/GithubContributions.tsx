@@ -214,10 +214,10 @@ export default function GithubContributions({ username }: Props) {
                         count === 0
                           ? 'bg-muted-foreground/10'
                           : count < 5
-                            ? 'bg-green-400/50 dark:bg-green-700/60'
+                            ? 'bg-primary/30'
                             : count < 10
-                              ? 'bg-green-500/70 dark:bg-green-500/70'
-                              : 'bg-green-600 dark:bg-green-400',
+                              ? 'bg-primary/60'
+                              : 'bg-primary',
                       )}
                     />
                   );

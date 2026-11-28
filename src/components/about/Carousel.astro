@@ -1,0 +1,84 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="carousel relative not-prose">
+  <ul
+    aria-label={label}
+    tabindex="0"
+    data-carousel-track
+    class="carousel-track -mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+  >
+    <slot />
+  </ul>
+  <div class="mt-2 flex justify-end gap-2 md:hidden">
+    <button type="button" data-carousel-prev aria-label={`${label}: previous`} class="carousel-btn">&larr;</button>
+    <button type="button" data-carousel-next aria-label={`${label}: next`} class="carousel-btn">&rarr;</button>
+  </div>
+</div>
+
+<style is:global>
+  .carousel-track {
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel-track > * {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+  }
+  .carousel-btn {
+    display: inline-flex;
+    width: 2.25rem;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--border));
+    background: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
+  .carousel-btn:hover {
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary));
+  }
+  .carousel-btn:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+  @media (max-width: 768px) {
+    .carousel-track > * {
+      flex-basis: 240px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<script>
+  function initCarousels() {
+    for (const root of document.querySelectorAll<HTMLElement>('.carousel:not([data-ready])')) {
+      root.dataset.ready = '';
+      const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+      if (!track) continue;
+      const step = (dir: number) => {
+        const card = track.firstElementChild as HTMLElement | null;
+        track.scrollBy({ left: dir * ((card?.offsetWidth ?? 280) + 12) });
+      };
+      root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => step(-1));
+      root.querySelector('[data-carousel-next]')?.addEventListener('click', () => step(1));
+    }
+  }
+  if (document.readyState !== 'loading') initCarousels();
+  document.addEventListener('astro:page-load', initCarousels);
+</script>

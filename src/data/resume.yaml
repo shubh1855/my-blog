@@ -1,0 +1,177 @@
+# Single source for /about and /resume. Keep it public-safe: no phone number.
+name: Shubhranil Paul
+headline: Security · Backend · DevOps Engineer
+tagline: Final-year CSE student who builds backends and breaks things to see how they work.
+availability: Open to remote, hybrid or on-site roles from 2027
+location: Mumbai, India
+pdf: /resume.pdf
+
+links:
+  - { label: Email, href: 'mailto:paulshubh2005@gmail.com', icon: 'ri:mail-line', text: paulshubh2005@gmail.com }
+  - { label: GitHub, href: 'https://github.com/shubh1855', icon: 'ri:github-line', text: github.com/shubh1855 }
+  - { label: LinkedIn, href: 'https://linkedin.com/in/shubhranil-paul', icon: 'ri:linkedin-box-line', text: linkedin.com/in/shubhranil-paul }
+  - { label: Blog, href: 'https://shubhsec.dev', icon: 'ri:quill-pen-line', text: shubhsec.dev }
+
+summary: >-
+  Final-year Computer Science Engineering student (CGPA 8.9) working across software engineering and security.
+  Currently a Software Engineering Intern at AMS, building full-stack platforms with cloud job processing, load testing and CI/CD.
+  Builds LLM and retrieval systems and backends in Go and Python. Previously interned in SOC operations and web application testing.
+  CTF Coordinator at OWASP SIES GST, leads CTF team 3301 N0T F0UND, and writes about security and Linux internals on this blog.
+
+highlights:
+  - { value: '5th', label: 'BSides Mumbai CTF 2026' }
+  - { value: 'Winner', label: 'Techgyanathon CTF' }
+  - { value: '8.9', label: 'CGPA' }
+  - { value: 'Top 1%', label: 'TryHackMe, globally' }
+
+education:
+  - school: SIES Graduate School of Technology
+    degree: B.E. Computer Science Engineering, CGPA 8.9, final year
+    place: Mumbai, India
+    when: Expected 2027
+
+experience:
+  - role: Software Engineering Intern
+    org: AMS (Algorithms & Mathematics Society)
+    place: Remote
+    when: Oct 2026 to present
+    stack: [Next.js, React, TypeScript, Python, PostgreSQL, AWS, k6, GitHub Actions, Tauri]
+    short: Full-stack assessment and competitive programming platforms, cloud job processing, load testing and CI/CD.
+    points:
+      - Build full-stack assessment and competitive programming platforms with Next.js, React, TypeScript, Python and PostgreSQL.
+      - Work on cloud-hosted services and asynchronous job processing with retries and failure recovery.
+      - Write load tests for concurrent usage and API performance, and maintain CI/CD with GitHub Actions and code review.
+      - Contribute to a Tauri (Rust) desktop app.
+  - role: Security Analyst Intern
+    org: Cyber Secured India
+    place: Mumbai, India (remote)
+    when: May 2025 to Jul 2025
+    stack: [Python, Splunk, Vulnerability assessment, Incident response]
+    short: Automated SIEM alert triage and assessed web applications for vulnerabilities.
+    points:
+      - Automated triage of 100+ daily Splunk SIEM alerts with Python, cutting manual analysis time by 30%.
+      - Assessed 5+ web applications for authentication flaws, misconfigurations and injection vulnerabilities, with risk reports that guided remediation.
+      - Built JSON-based reporting pipelines for vulnerability assessments.
+      - Hardened 3 application environments with least-privilege configuration scripts, reducing the exploitable attack surface by 25%.
+  - role: Web Application Security Intern
+    org: Hacktify
+    place: Mumbai, India (remote)
+    when: Feb 2025 to Mar 2025
+    stack: [Burp Suite, OWASP ZAP, Web app security, WAF]
+    short: Manual and automated penetration testing of 10+ web applications.
+    points:
+      - Found SQLi, XSS and misconfiguration issues across 10+ web applications with Burp Suite and OWASP ZAP.
+      - Applied OWASP Top 10 mitigations, eliminating 3 critical-severity findings.
+      - Configured WAF rules that blocked 95%+ of common attack patterns.
+
+projects:
+  - name: py-rag
+    url: https://github.com/shubh1855/py-rag
+    stack: [Python, RAG, Semantic search, OpenRouter]
+    featured: true
+    summary: Multimodal movie search and RAG engine with hybrid retrieval and measured quality.
+    impact: BM25 + Sentence Transformers merged with Reciprocal Rank Fusion, CLIP image search, evaluated with Precision@K, Recall@K and F1.
+  - name: LD-Watch
+    url: https://github.com/shubh1855/ld-Watch
+    stack: [C, Go, Docker, SQLite]
+    featured: true
+    summary: Real-time detection of dynamic linker exploitation on Linux (in progress, team of four).
+    impact: C audit library on LD_AUDIT streams binary events over a Unix socket to a Go collector, running end to end with CI.
+  - name: Gotcha
+    url: https://github.com/shubh1855/gotcha
+    stack: [Go, GitHub Actions]
+    featured: true
+    summary: Concurrent web crawler with rate limiting and robots.txt support.
+    impact: Retries with exponential backoff, deterministic JSON/CSV/Markdown/sitemap reports, unit and integration tests, benchmarks and race-detector runs.
+  - name: Chirpy API
+    url: https://github.com/shubh1855/chirpy-api
+    stack: [Go, PostgreSQL, SQLC, Goose, JWT]
+    featured: true
+    summary: REST backend with 13 endpoints, auth and webhooks.
+    impact: Argon2id hashing, JWT access plus revocable refresh tokens, ownership checks, versioned migrations and type-safe queries.
+  - name: SafeSight
+    url: https://github.com/shubh1855/SafeSight
+    stack: [Python, YOLOv8, DeepSORT, Streamlit]
+    featured: true
+    summary: Workplace safety monitor built at WIET Hackverse 2.0.
+    impact: YOLOv8 PPE detector at mAP@50 0.783 with DeepSORT tracking at 63 FPS, live violation dashboard and alerts.
+  - name: shubhsec.dev
+    url: https://github.com/shubh1855/my-blog
+    stack: [Astro, TypeScript, React, Pagefind]
+    summary: This blog. 48 articles, 44 CTF writeups and the Linux Privilege Internals series.
+    impact: Persistent background player across view transitions and a scroll-driven hero, all static.
+  - name: Go-Gator
+    url: https://github.com/shubh1855/go-gator
+    stack: [Go, PostgreSQL, SQLC, Goose]
+    summary: CLI RSS aggregator with a background fetcher and versioned migrations.
+  - name: PyAgent
+    url: https://github.com/shubh1855/Py-agent
+    stack: [Python, Claude API, Gemini API]
+    summary: LLM tool-calling agent that reads, writes and runs local files, with Claude and Gemini support.
+  - name: ThreatMapper
+    url: https://github.com/shubh1855/ThreatMapper
+    stack: [Node.js, Python, Gemini API]
+    summary: Turns network architectures in JSON into attack paths and DFA-based security models.
+  - name: Video streaming on AWS
+    stack: [Go, AWS S3, CloudFront, ffmpeg]
+    summary: Extended course project with S3 uploads, presigned URLs, CloudFront delivery and ffmpeg faststart.
+  - name: PokedexCLI
+    url: https://github.com/shubh1855/PokedexCLI
+    stack: [Go, REST APIs, GitHub Actions]
+    summary: Interactive Go CLI over the PokeAPI with a concurrency-safe expiring cache.
+
+skills:
+  - group: Security
+    items:
+      - { name: Burp Suite }
+      - { name: OWASP ZAP }
+      - { name: Web app security, aliases: [Web application security, OWASP, Pentesting] }
+      - { name: Vulnerability assessment }
+      - { name: Incident response }
+      - { name: Splunk, aliases: [SIEM] }
+  - group: Backend
+    items:
+      - { name: Python }
+      - { name: Go }
+      - { name: TypeScript }
+      - { name: PostgreSQL }
+      - { name: Next.js }
+      - { name: React }
+  - group: DevOps & Systems
+    items:
+      - { name: AWS }
+      - { name: Docker }
+      - { name: GitHub Actions }
+      - { name: k6 }
+      - { name: Linux, aliases: [Privilege escalation, Linux internals] }
+  - group: AI
+    items:
+      - { name: RAG, aliases: [Semantic search, LLM] }
+      - { name: YOLOv8, aliases: [Computer vision] }
+
+certifications:
+  - { title: Google Cybersecurity Professional Certificate, issuer: Coursera }
+  - { title: SOC Analyst Certification, issuer: TCM Security }
+  - { title: 'Governance, Risk and Compliance Certification', issuer: TCM Security }
+  - { title: Network Security Associate, issuer: OPSWAT }
+
+achievements:
+  - { rank: 5th, event: BSides Mumbai CTF, year: '2026' }
+  - { rank: Winner, event: Techgyanathon CTF }
+  - { rank: Top 10, event: Xploitathon CTF }
+  - { rank: Top 10, event: RAIT-CTF 2026 Finals }
+  - { rank: Top 1%, event: TryHackMe, note: globally }
+
+community:
+  - { role: CTF Coordinator, org: OWASP SIES GST Chapter, detail: 'Designs and authors CTF challenges in web exploitation, cryptography and reverse engineering.' }
+  - { role: CTF Team Lead, org: 3301 N0T F0UND, detail: Leads the team in national and international CTFs. }
+  - { role: Open source, org: Themis, detail: Merged a PR adding Ollama as a hot-swappable local LLM provider with SQLite-backed config. }
+  - { role: Community, org: 'BSides Mumbai, BreachForce, HTB Mumbai, Haxnation', detail: Active participant at local security events. }
+
+# Small, hand-updated status box on /about. Longer updates go in Weekly.
+now:
+  updated: 2026-12
+  items:
+    - { label: Working, text: Software Engineering Intern at AMS }
+    - { label: Writing, text: 'Linux Privilege Internals, part 4' }
+    - { label: Learning, text: 'eBPF with libbpf and CO-RE, nftables' }

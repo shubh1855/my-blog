@@ -1,0 +1,72 @@
+---
+import { siteConfig } from '@constants/site-config';
+import { Icon } from 'astro-icon/components';
+import type { Resume } from 'types/resume';
+
+interface Props {
+  resume: Resume;
+}
+const { resume } = Astro.props;
+const btn =
+  'inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+---
+
+<header class="not-prose flex items-start gap-5 md:flex-col">
+  <img
+    src={siteConfig.avatar}
+    alt={resume.name}
+    width="96"
+    height="96"
+    class="size-24 shrink-0 rounded-full border border-border object-cover"
+  />
+  <div class="flex min-w-0 flex-col gap-3">
+    <div class="flex flex-col gap-1">
+      <h1 class="text-2xl font-bold text-balance text-foreground">{resume.name}</h1>
+      <p class="text-primary">{resume.headline}</p>
+    </div>
+    <p class="max-w-[60ch] leading-relaxed text-pretty text-foreground">{resume.tagline}</p>
+    <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+      {
+        resume.highlights.map((h, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">&middot;</span>}
+            <span>
+              <span class="font-bold text-primary">{h.value}</span> {h.label}
+            </span>
+          </>
+        ))
+      }
+    </p>
+    <p class="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+      <span class="size-2 rounded-full bg-[#d6334b]" aria-hidden="true"></span>
+      <span>{resume.availability}</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>{resume.location}</span>
+    </p>
+    <div class="flex flex-wrap items-center gap-2">
+      <a href={resume.pdf} download class={`${btn} border-primary bg-primary text-primary-foreground hover:opacity-90`}>
+        <Icon name="ri:download-2-line" aria-hidden="true" />Resume (PDF)
+      </a>
+      <a href="/resume" class={`${btn} border-border bg-card text-foreground hover:border-primary/25 hover:bg-primary/10`}>
+        <Icon name="ri:file-text-line" aria-hidden="true" />Full resume
+      </a>
+      <ul class="flex items-center gap-1">
+        {
+          resume.links
+            .filter((l) => l.label !== 'Blog')
+            .map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  aria-label={l.label}
+                  class="flex size-10 items-center justify-center rounded-lg text-lg text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                >
+                  <Icon name={l.icon} />
+                </a>
+              </li>
+            ))
+        }
+      </ul>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,12 @@
+---
+import { getLocaleStaticPaths } from '../_shared/utils';
+import ResumePage from '../resume.astro';
+export const getStaticPaths = getLocaleStaticPaths;
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
+---
+<ResumePage locale={locale} />
