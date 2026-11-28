@@ -1,7 +1,6 @@
 ---
 // 导入所需的库和类型
 import { Badge } from '@components/ui/badge';
-import { Button, buttonVariants } from '@components/ui/button';
 import { ScrollableRow } from '@components/ui/ScrollableRow';
 import { Routes } from '@constants/router';
 import { createArticleStatsConfig, defaultCoverList } from '@constants/site-config';
@@ -85,7 +84,8 @@ const pageStatsConfig = createArticleStatsConfig(href);
   {
     !hideCover && (
       <a
-        aria-label={title}
+        aria-hidden="true"
+        tabindex="-1"
         href={href}
         style={lqipProps.style}
         class={cn(
@@ -106,7 +106,7 @@ const pageStatsConfig = createArticleStatsConfig(href);
             height="450"
             sizes="(max-width: 768px) 100vw, 400px"
             alt="post cover"
-            class="h-full w-full cursor-pointer object-cover transition duration-500 group-hover:scale-110 group-hover:rotate-3 will-change-transform"
+            class="h-full w-full cursor-pointer object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         </picture>
 
@@ -151,14 +151,10 @@ const pageStatsConfig = createArticleStatsConfig(href);
           <Icon name="fa6-solid:pen-nib" />
           {t(locale, 'post.wordCount', { count: wordCount })}
         </p>
-        <button
-          class="flex-center gap-1 whitespace-nowrap md:hidden"
-          title={t(locale, 'post.readingTimeTooltip', { time: readingTime })}
-          data-tooltip-placement="top"
-        >
+        <p class="flex-center gap-1 whitespace-nowrap md:hidden">
           <Icon name="fa6-solid:clock" />
           {readingTime}
-        </button>
+        </p>
 
         {pageStatsConfig && (
           <span class="flex-center gap-1 whitespace-nowrap">
@@ -207,48 +203,20 @@ const pageStatsConfig = createArticleStatsConfig(href);
     </p>
     {
       showTags && tags?.length && (
-        <ScrollableRow
-          client:visible
-          className={cn(
-            'pt-1 pb-1',
-            leftClip ? 'mr-18' : 'ml-18',
-            'md:mx-0',
-            getStaggerPadding(3),
-            'md:pl-0 md:pr-0',
-          )}
-          innerClassName="gap-2"
-          fadeWidth={16}
-        >
+        <div class={cn('flex flex-wrap gap-x-2 gap-y-1 pt-1 pb-1', getStaggerPadding(3), 'md:pl-0 md:pr-0')}>
           {tags.map((tag: string) => (
             <a href={localizedPath(buildTagPath(tag), locale)}>
               <Badge
-                className='hover:text-badge-primary/80 shrink-0 cursor-pointer gap-0.5 border-none px-1 text-xs font-bold whitespace-nowrap transition-colors duration-300 flex'
+                className='hover:text-badge-primary/80 cursor-pointer gap-0.5 border-none px-1 text-xs font-bold whitespace-nowrap transition-colors duration-300 flex'
                 variant="outline"
               >
                 <Icon name="fa6-solid:tags" /> {tag}
               </Badge>
             </a>
           ))}
-        </ScrollableRow>
+        </div>
       )
     }
-    <a
-      href={href}
-      aria-label={`${t(locale, 'post.readMore')}: ${title}`}
-      class={cn(buttonVariants({
-        className: cn(
-          'absolute -bottom-1 bg-gradient-shoka-button rounded-2xl transition-all hover:translate-y-1 hover:scale-105 md:h-7 md:px-2 md:py-1 md:text-xs',
-          hideCover
-            ? '-right-1 rounded-se-none rounded-es-none hover:translate-x-1'
-            : leftClip
-              ? '-right-1 rounded-se-none rounded-es-none hover:translate-x-1'
-              : '-left-1 rounded-ss-none rounded-ee-none hover:-translate-x-1',
-          'md:left-auto md:-right-1 md:rounded-ss-2xl md:rounded-se-none md:rounded-ee-2xl md:rounded-es-none md:hover:translate-x-1',
-        ),
-      }))}
-    >
-      more...
-    </a>
   </div>
 </div>
 

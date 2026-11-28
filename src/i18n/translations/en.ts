@@ -319,7 +319,6 @@ export const uiStrings = {
   'category.postCount': '{count} posts',
 
   // ── Post Card ─────────────────────────────────────────────
-  'post.readingTimeTooltip': 'Estimated reading time: {time}',
 
   // ── Featured Series ─────────────────────────────────────────
   'series.latestPost': 'Latest',

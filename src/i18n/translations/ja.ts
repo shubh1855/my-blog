@@ -321,7 +321,6 @@ export const uiStrings: UIStrings = {
   'category.postCount': '{count}件の投稿',
 
   // ── 投稿カード ─────────────────────────────────────────────
-  'post.readingTimeTooltip': '読み終える推定時間: {time}',
 
   // ── おすすめのシリーズ ─────────────────────────────────────────
   'series.latestPost': '最新',

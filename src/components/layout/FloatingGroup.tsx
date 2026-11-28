@@ -2,7 +2,7 @@
  * FloatingGroup Component
  *
  * Floating action buttons for navigation and utilities.
- * - Scroll to top/bottom
+ * - Scroll to top
  * - Expand/collapse toggle
  */
 
@@ -40,13 +40,6 @@ interface FloatingButtonProps {
 
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-}
-
-function scrollToBottom() {
-  window.scrollTo({
-    top: document.documentElement.scrollHeight,
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-  });
 }
 
 function FloatingButton({
@@ -174,13 +167,6 @@ export default function FloatingGroup() {
                 </FloatingButton>
                 <FloatingButton onClick={scrollToTop} ariaLabel={t('floating.backToTop')} title={t('floating.backToTop')}>
                   <Icon icon="ri:arrow-up-s-line" className="h-5 w-5" />
-                </FloatingButton>
-                <FloatingButton
-                  onClick={scrollToBottom}
-                  ariaLabel={t('floating.scrollToBottom')}
-                  title={t('floating.scrollToBottom')}
-                >
-                  <Icon icon="ri:arrow-down-s-line" className="h-5 w-5" />
                 </FloatingButton>
               </m.div>
             )}
