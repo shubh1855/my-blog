@@ -108,7 +108,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
       onKeyDown={handleKeyDown}
       type="button"
     >
-      <label className="toggle block cursor-pointer" aria-label="toggle theme">
+      <label className="toggle block cursor-pointer">
         <input type="checkbox" className="hidden" checked={isDark} onChange={handleChange} />
         <div className="toggle-indicator" />
       </label>

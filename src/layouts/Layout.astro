@@ -53,7 +53,7 @@ const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
     <ClientRouter />
     <UmamiAnalytics />
     <LoadingIndicator color="#6a5acd" />
-    <Tooltips />
+    <Tooltips aria={{ content: 'describedby', expanded: false }} />
 
     <BootScripts />
 
