@@ -1,0 +1,290 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\parskip}{0pt}
+
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1.2in}
+
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titleformat{\section}{\raggedright\normalsize\bfseries}{}{0em}{}[\titlerule]
+
+\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+
+\newcommand{\resumeSubheading}[4]{
+\begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1} & \small #2 \\
+\textit{\small #3} & \textit{\small #4}
+\end{tabular*}\vspace{-3pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+\begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1} & \textit{\footnotesize #2}
+\end{tabular*}\vspace{-2pt}
+}
+
+\newcommand{\resumeItem}[1]{\item\small #1}
+
+\begin{document}
+
+%----------HEADING----------
+% Public file: never add a phone number here.
+\begin{center}
+{\LARGE \textbf{Shubhranil Paul}} \\[2pt]
+{\small
+\href{mailto:paulshubh2005@gmail.com}{paulshubh2005@gmail.com} \quad|\quad
+\href{https://linkedin.com/in/shubhranil-paul}{linkedin.com/in/shubhranil-paul} \quad|\quad
+\href{https://github.com/shubh1855}{github.com/shubh1855} \quad|\quad
+\href{https://shubhsec.dev}{shubhsec.dev}
+}
+\end{center}
+\vspace{-8pt}
+
+%----------SUMMARY----------
+\section{Summary}
+{\small
+Final-year Computer Science Engineering student (CGPA 8.9) with a dual focus on software engineering and security. Software Engineering Intern at AMS, working on Python and Next.js services backed by PostgreSQL, with queue-based job processing on AWS, k6 load tests, and CI/CD. Builds LLM and retrieval systems, including a RAG search engine with hybrid retrieval and evaluation and a tool-calling agent, as well as backends in Go and Python. Completed security internships in SOC operations and web application testing. CTF Coordinator at OWASP SIES GST, leads CTF team 3301 N0T F0UND, placed 5th at BSides Mumbai CTF 2026, and writes about security and Linux internals at shubhsec.dev.
+}
+
+%----------EDUCATION----------
+\section{Education}
+
+\resumeSubheading
+{SIES Graduate School of Technology}{Mumbai, Maharashtra, India}
+{B.E. Computer Science Engineering, CGPA 8.9, Final Year}{Expected 2027}
+
+%----------EXPERIENCE----------
+\section{Experience}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeSubheading
+{Software Engineering Intern}{Remote}
+{AMS - Algorithms \& Mathematics Society}{Oct 2026 -- Present}
+\begin{itemize}
+\resumeItem{Developed full-stack assessment and competitive programming platforms using Next.js, React, JavaScript, TypeScript, Python, and PostgreSQL, including contest workflows, submission management, and administrative dashboards.}
+\resumeItem{Worked with AWS EC2, Lightsail, Lambda, S3, and SQS (Simple Queue Service) for application hosting, serverless processing, artifact storage, and asynchronous submission evaluation.}
+\resumeItem{Built reliable job-processing workflows with queue-based execution, bounded retries, duplicate prevention, and failure recovery.}
+\resumeItem{Developed k6 load tests to evaluate concurrent usage, API response times, and error rates across assessment and support workflows.}
+\resumeItem{Strengthened application security through authentication, access controls, database row-level security, rate limiting, secret management, and isolated execution of submitted code.}
+\resumeItem{Maintained repositories within the AMS GitHub organization, using pull requests, code reviews, and GitHub Actions CI/CD to automate testing, build validation, and release packaging.}
+\resumeItem{Worked on a Tauri (Rust) desktop app and used agentic coding tools such as Codex in daily development.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeSubheading
+{Security Analyst Intern}{Mumbai, India (Remote)}
+{Cyber Secured India}{May 2025 -- July 2025}
+\begin{itemize}
+\resumeItem{Automated triage of 100+ daily Splunk SIEM alerts using Python, reducing manual analysis time by 30\% and standardizing the incident reporting workflow.}
+\resumeItem{Assessed 5+ web applications for authentication flaws, misconfigurations, and injection vulnerabilities, producing risk reports that guided remediation across all tested systems.}
+\resumeItem{Developed JSON-based reporting pipelines for vulnerability assessments across 5+ web applications, enabling consistent tracking of 8 vulnerabilities.}
+\resumeItem{Hardened 3 application environments by implementing least-privilege configuration scripts, reducing the exploitable attack surface by 25\%.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeSubheading
+{Web Application Security Intern}{Mumbai, India (Remote)}
+{Hacktify}{Feb 2025 -- Mar 2025}
+\begin{itemize}
+\resumeItem{Discovered SQLi, XSS, and misconfiguration vulnerabilities across 10+ web applications through manual and automated penetration testing with Burp Suite and OWASP ZAP.}
+\resumeItem{Deployed OWASP Top 10 mitigation strategies across assessed targets, reducing injection-related risk by 20\% and eliminating 3 critical-severity findings.}
+\resumeItem{Configured Web Application Firewalls (WAF) to filter malicious traffic, blocking 95\%+ of common attack patterns and decreasing re-exploitation attempts on patched vulnerabilities by 20\%.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+%----------PROJECTS----------
+\section{Projects}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{py-rag: Multimodal Movie Search \& RAG Engine \href{https://github.com/shubh1855/py-rag}{[GitHub]}}
+{Python, RAG, Semantic Search, OpenRouter}
+\begin{itemize}
+\resumeItem{Built an end-to-end search and RAG system in Python: BM25 keyword search and Sentence Transformers semantic search merged with Reciprocal Rank Fusion, with query enhancement and LLM and cross-encoder reranking.}
+\resumeItem{Implemented a RAG pipeline that retrieves movies, builds context from their descriptions, and uses an LLM through OpenRouter for conversational question answering, multi-result summaries, and answers with source citations.}
+\resumeItem{Added multimodal search: CLIP (ViT-B/32) image and text embeddings with cosine similarity to return the five closest movie matches, plus an image and text query rewriter that uses a multimodal model through OpenRouter.}
+\resumeItem{Evaluated retrieval against a golden dataset with Precision@K, Recall@K, and F1, supported LLM-based evaluation of retrieved results, and checked the code with ruff and pyright in a uv-managed project.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{LD-Watch: Linux Dynamic Linker Threat Detection (in progress)}
+{C, Go, Docker, SQLite}
+\begin{itemize}
+\resumeItem{Leading hands-on implementation in a team of four on a real-time detection engine for dynamic linker exploitation (library path hijacking, symbol interposition), built on the LD\_AUDIT interface as a college project.}
+\resumeItem{Split the system into a C audit library and a Go collector daemon that talk over a Unix domain socket, parsing fixed-layout binary events with \texttt{encoding/binary} and no CGo. A unit test (TestEventSize) verifies the 408-byte event layout.}
+\resumeItem{Uses pure-Go SQLite with sqlc, a cobra CLI, a Dockerfile for the build environment, and GitHub Actions CI on Ubuntu 24.04. The audit library and collector daemon run end to end in a live pipeline.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{Gotcha: Concurrent Web Crawler \href{https://github.com/shubh1855/gotcha}{[GitHub]}}
+{Go, GitHub Actions}
+\begin{itemize}
+\resumeItem{Built a concurrent crawler in Go using goroutines, mutexes, and wait groups, with configurable concurrency, crawl depth, page limits, and request rate limiting.}
+\resumeItem{Added URL normalization to avoid duplicate visits, robots.txt handling, and retries with exponential backoff for timeouts and HTTP 429 and 5xx responses.}
+\resumeItem{Exports deterministic JSON, CSV, Markdown, and XML sitemap reports. Covered by unit and integration tests, benchmarks, race detector runs, and CI, lint, and release workflows on GitHub Actions.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{shubhsec.dev: Security and Engineering Blog \href{https://github.com/shubh1855/my-blog}{[GitHub]} \href{https://shubhsec.dev}{[Live]}}
+{Astro, TypeScript, React, Pagefind}
+\begin{itemize}
+\resumeItem{Maintain a live blog and portfolio built on the open source astro-koharu theme, with 48 published articles covering CTF writeups, Linux internals, and container runtimes.}
+\resumeItem{Published 44 CTF writeups from KPMG CTF 2026, BSides Mumbai CTF, HTB Cyber Apocalypse 2026, RAIT-CTF 2026 Finals, Technovate CTF, and Xploitathon CTF.}
+\resumeItem{Writing an eight-part series, Linux Privilege Internals, with three parts published so far on identity and DAC, SUID and SGID, and Linux capabilities.}
+\resumeItem{Implemented a persistent YouTube background player across Astro View Transitions: a TypeScript lifecycle manager saves playback state before page swaps and rebuilds the player afterward, with a guard against rapid navigation.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{Chirpy API: REST Backend \href{https://github.com/shubh1855/chirpy-api}{[GitHub]}}
+{Go, PostgreSQL, SQLC, Goose, JWT}
+\begin{itemize}
+\resumeItem{Implemented a REST API in Go with 13 endpoints covering registration, login, chirp create, read, and delete with filtering and sorting, admin metrics, and a webhook receiver.}
+\resumeItem{Built authentication with Argon2id password hashing, JWT access tokens, and refresh tokens with revocation, plus ownership checks that return 403 on unauthorized deletes.}
+\resumeItem{Designed the PostgreSQL schema with versioned Goose migrations and type-safe SQLC queries, validated webhook requests with API keys, and documented every route with request and response examples.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{Go-Gator: RSS Feed Aggregator \href{https://github.com/shubh1855/go-gator}{[GitHub]}}
+{Go, PostgreSQL, SQLC, Goose}
+\begin{itemize}
+\resumeItem{Built a CLI RSS aggregator in Go with PostgreSQL persistence, supporting user registration, feed management, following, and browsing posts from followed feeds.}
+\resumeItem{Wrote a background aggregator that fetches and stores new posts from followed feeds at a configurable interval, so the stored posts keep updating.}
+\resumeItem{Used SQLC for type-safe queries and Goose for versioned, reversible database migrations.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{PyAgent: LLM Tool-Calling Agent \href{https://github.com/shubh1855/Py-agent}{[GitHub]}}
+{Python, Claude API, Gemini API}
+\begin{itemize}
+\resumeItem{Built a Python agent that lets an LLM read, write, and run local files through a structured tool-calling loop.}
+\resumeItem{Added a modular dispatch layer so the agent works with both Claude and Gemini.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{ThreatMapper: LLM-Powered Threat Modeling \href{https://github.com/shubh1855/ThreatMapper}{[GitHub]}}
+{Node.js, Python, Gemini API, Vite}
+\begin{itemize}
+\resumeItem{Built a threat modeling tool that takes network architectures as structured JSON and automates attack path identification with the Gemini API.}
+\resumeItem{Generates DFA-based security models of the attack paths so stakeholders can trace how an attacker could move through a network.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{Video Streaming App on AWS (extended course project)}
+{Go, AWS S3, CloudFront, ffmpeg, SQLite}
+\begin{itemize}
+\resumeItem{Added S3 video uploads with enforced size limits and stored the S3 URLs in the database.}
+\resumeItem{Added presigned URLs and CloudFront CDN delivery so only authorized users can access files.}
+\resumeItem{Processed uploads with ffmpeg faststart for fast streaming, organized uploads by aspect ratio, and used randomized asset names and cache headers to avoid stale caches.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{SafeSight: Safety Monitor (WIET Hackverse 2.0) \href{https://github.com/shubh1855/SafeSight}{[GitHub]}}
+{Python, YOLOv8, DeepSORT, Streamlit}
+\begin{itemize}
+\resumeItem{Hackathon team project: a YOLOv8 PPE detector (10 classes, mAP@50 0.783) with DeepSORT multi-worker tracking at 63 FPS inference.}
+\resumeItem{Includes a Streamlit dashboard with a live violation feed, a polygon-based restricted-zone editor, and time-series analytics.}
+\resumeItem{Sends voice (gTTS) and email (Brevo API) alerts with cooldown logic and writes per-session CSV violation logs with evidence images.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{CoalGuard: Mining Compliance Monitoring (hackathon)}
+{Streamlit, SQLAlchemy, YOLOv8}
+\begin{itemize}
+\resumeItem{Built an AI-enabled governance and compliance monitoring platform for coal mining operations at a hackathon, extending SafeSight, using Streamlit, SQLAlchemy, SQLite, YOLOv8, Folium, and ReportLab.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+\noindent\begin{minipage}{\textwidth}
+\resumeProjectHeading
+{PokedexCLI: Interactive Go CLI \href{https://github.com/shubh1855/PokedexCLI}{[GitHub]}}
+{Go, REST APIs, Concurrency, GitHub Actions}
+\begin{itemize}
+\resumeItem{Built an interactive Go CLI with 8 commands consuming the PokeAPI, supporting paginated location browsing, probability-based catching, and stat inspection.}
+\resumeItem{Designed a concurrency-safe in-memory cache (sync.Mutex, time.Ticker) with automatic expiration, cutting redundant API calls on repeated requests.}
+\resumeItem{Set up a GitHub Actions CI pipeline running gofmt, go vet, unit tests, and build verification on every push and merged PR.}
+\end{itemize}
+\end{minipage}\par\vspace{4pt}
+
+%----------SKILLS----------
+\section{Skills}
+
+\noindent\begin{minipage}{\textwidth}
+\noindent\small
+\textbf{Languages:} Python, Go, JavaScript, TypeScript, SQL, Bash, C and C++ (working knowledge) \\[2pt]
+\textbf{Security:} Penetration Testing, Web Application Security (OWASP Top 10), Vulnerability Assessment, Security Operations Center (SOC) operations, SIEM (Splunk), Incident Response, Digital Forensics, Reverse Engineering, Threat Modeling, WAF Configuration, Cryptography, Governance, Risk, and Compliance (GRC) \\[2pt]
+\textbf{CTF and Offensive Security:} Web exploitation, SQL injection, SSRF, broken access control (BOLA), privilege escalation, forensics, cryptography, reverse engineering, LLM application abuse \\[2pt]
+\textbf{Security Tools:} Burp Suite, OWASP ZAP, Nmap, Wireshark, Kali Linux, bpftrace \\[2pt]
+\textbf{AI/ML and LLMs:} LLM APIs (Claude, Gemini, OpenRouter, Ollama), RAG, Tool-Calling Agents, Prompt Engineering, LLM Evaluation (golden datasets, Precision@K, Recall@K, F1), Sentence Transformers, CLIP, BM25, Hybrid Search, Reciprocal Rank Fusion, YOLOv8, DeepSORT, Computer Vision \\[2pt]
+\textbf{Backend and Databases:} REST APIs, JWT authentication, PostgreSQL, SQLite, SQLAlchemy, SQLC, Goose migrations, queue-based processing (SQS) \\[2pt]
+\textbf{Frameworks and Libraries:} Next.js, React, Vue.js, Astro, Node.js, Express.js, Flask, Django, Streamlit, PyTorch, OpenCV, Tauri \\[2pt]
+\textbf{Cloud and DevOps:} AWS (EC2, Lightsail, Lambda, S3, SQS, CloudFront), Docker, GitHub Actions (CI/CD), k6 load testing, Git, Linux, Unix, macOS \\[2pt]
+\textbf{Systems and Internals:} Linux privilege model (DAC, SUID and SGID, capabilities), Unix domain sockets and IPC, LD\_AUDIT, eBPF (bpftrace; learning BCC and libbpf/CO-RE), learning netfilter and nftables \\[2pt]
+\textbf{Professional:} Technical writing, security research, CTF challenge design, code review, open source collaboration
+\end{minipage}\par\vspace{4pt}
+
+%----------CERTIFICATIONS----------
+\section{Certifications}
+
+\begin{itemize}
+\resumeItem{Google Cybersecurity Professional Certificate, Coursera}
+\resumeItem{Security Operations Center (SOC) Analyst Certification, TCM Security}
+\resumeItem{Governance, Risk, and Compliance (GRC) Certification, TCM Security}
+\resumeItem{Network Security Associate (NSA) Certification, OPSWAT}
+\end{itemize}
+
+%----------ACHIEVEMENTS----------
+\section{Achievements}
+
+\begin{itemize}
+\resumeItem{Placed 5th at BSides Mumbai CTF 2026}
+\resumeItem{Winner, Techgyanathon CTF}
+\resumeItem{Top 10 finalist, Xploitathon CTF and RAIT CTF}
+\resumeItem{Ranked in the top 1 percent globally on TryHackMe}
+\end{itemize}
+
+%----------COMMUNITY----------
+\section{Community and Leadership}
+
+\noindent\begin{minipage}{\textwidth}
+\begin{itemize}
+\resumeItem{\textbf{CTF Coordinator}, OWASP SIES Graduate School of Technology Chapter: designs and authors CTF challenges across web exploitation, cryptography, and reverse engineering for college-hosted competitions.}
+\resumeItem{\textbf{CTF Team Lead}: leads CTF team 3301 N0T F0UND.}
+\resumeItem{\textbf{Security Blogger}: writes at \href{https://shubhsec.dev}{shubhsec.dev}, including 44 CTF writeups and an ongoing Linux privilege series.}
+\resumeItem{\textbf{Community Participant}: active at BSides Mumbai, BreachForce, HTB Mumbai, and Haxnation security events.}
+\resumeItem{\textbf{Open Source Contributor}: merged a pull request to Themis, a Go multi-agent CLI assistant, adding Ollama as a hot-swappable local LLM provider with SQLite-backed config persistence.}
+\end{itemize}
+\end{minipage}
+
+\end{document}
