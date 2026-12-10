@@ -1,5 +1,6 @@
 ---
 import Carousel from '@components/about/Carousel.astro';
+import CertMarquee from '@components/about/CertMarquee.astro';
 import ExperienceTimeline from '@components/about/ExperienceTimeline.astro';
 import GithubContributions from '@components/about/GithubContributions.tsx';
 import ProfileHeader from '@components/about/ProfileHeader.astro';
@@ -45,7 +46,10 @@ const skillGroups = resume.skills
   .map((g) => ({
     group: g.group,
     skills: g.items
-      .map((s) => ({ name: s.name, evidence: skillEvidence(s, resume.experience, resume.projects, posts) }))
+      .map((s) => ({
+        name: s.name,
+        evidence: skillEvidence(s, resume.experience, resume.projects, posts, resume.certifications),
+      }))
       .filter((s) => hasEvidence(s.evidence)),
   }))
   .filter((g) => g.skills.length > 0);
@@ -138,11 +142,21 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
 
       <section class="flex flex-col gap-4">
         <SectionHeading title="Certificates" />
-        <Carousel label="Certificates">
+        <CertMarquee label="Certificates" count={resume.certifications.length}>
           {
             resume.certifications.map((c) => (
               <li class={card}>
-                {c.image && <img src={c.image} alt={c.title} loading="lazy" class="mb-1 w-full rounded-md border border-border" />}
+                {c.image && (
+                  <button type="button" data-zoom class="cert-zoom-btn mb-1" aria-label={`Enlarge ${c.issuer} ${c.title} certificate`}>
+                    <img
+                      src={c.image}
+                      alt={`${c.issuer} ${c.title} certificate`}
+                      loading="lazy"
+                      decoding="async"
+                      class="aspect-[4/3] w-full rounded-md border border-border object-cover object-top"
+                    />
+                  </button>
+                )}
                 <span class="text-xs text-muted-foreground">{c.issuer}</span>
                 <span class="text-sm font-bold text-foreground">{c.title}</span>
                 {c.year && <span class="text-xs text-muted-foreground">{c.year}</span>}
@@ -154,7 +168,7 @@ const card = 'flex h-full flex-col gap-1.5 rounded-xl border border-border bg-ca
               </li>
             ))
           }
-        </Carousel>
+        </CertMarquee>
       </section>
 
       <section class="flex flex-col gap-2">

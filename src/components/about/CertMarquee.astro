@@ -1,0 +1,217 @@
+---
+interface Props {
+  label: string;
+  count: number;
+}
+const { label, count } = Astro.props;
+// Rendered twice so the strip can loop seamlessly; the copy is hidden from assistive tech.
+const items = await Astro.slots.render('default');
+---
+
+<div class="cert-marquee not-prose" data-marquee style={`--count: ${count}`}>
+  <div class="marquee-viewport" role="region" aria-label={label}>
+    <div class="marquee-track">
+      <ul class="marquee-list"><Fragment set:html={items} /></ul>
+      <ul class="marquee-list marquee-copy" aria-hidden="true"><Fragment set:html={items} /></ul>
+    </div>
+  </div>
+  <div class="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+    <span class="marquee-hint">Hover a certificate to read it, click to pin it open.</span>
+    <button type="button" data-marquee-toggle aria-pressed="false" class="marquee-toggle">Pause</button>
+  </div>
+  <div class="cert-zoom" data-zoom-layer aria-hidden="true"></div>
+</div>
+
+<style is:global>
+  .marquee-viewport {
+    overflow: hidden;
+    padding-block: 0.75rem;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: cert-marquee calc(var(--count) * 3.5s) linear infinite;
+  }
+  .cert-marquee:hover .marquee-track,
+  .cert-marquee:focus-within .marquee-track,
+  .cert-marquee[data-paused] .marquee-track {
+    animation-play-state: paused;
+  }
+  .marquee-list {
+    display: flex;
+    gap: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .marquee-list > li {
+    flex: 0 0 260px;
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease;
+  }
+  .marquee-list > li:hover,
+  .marquee-list > li:focus-within {
+    transform: translateY(-4px);
+    border-color: hsl(var(--primary) / 0.5);
+  }
+  @keyframes cert-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .marquee-toggle {
+    border-radius: 0.375rem;
+    border: 1px solid hsl(var(--border));
+    padding: 0.25rem 0.625rem;
+    color: hsl(var(--foreground));
+  }
+  .marquee-toggle:hover {
+    border-color: hsl(var(--primary));
+  }
+  .marquee-toggle:focus-visible,
+  .cert-zoom-btn:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
+  }
+  .cert-zoom-btn {
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+    border-radius: 0.375rem;
+  }
+  .cert-zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: hsl(0 0% 0% / 0.6);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 160ms ease, visibility 0s linear 160ms;
+  }
+  .cert-zoom[data-open] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 160ms ease;
+  }
+  .cert-zoom[data-pinned] {
+    pointer-events: auto;
+    cursor: zoom-out;
+  }
+  .cert-zoom img {
+    width: min(900px, 92vw);
+    max-height: 86vh;
+    object-fit: contain;
+    border-radius: 0.75rem;
+    box-shadow: 0 30px 80px -20px hsl(0 0% 0% / 0.7);
+    transform-origin: top left;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+    .marquee-viewport {
+      overflow-x: auto;
+      mask-image: none;
+    }
+    .marquee-copy,
+    .marquee-toggle {
+      display: none;
+    }
+    .marquee-list > li,
+    .cert-zoom {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const HOVER_DELAY = 220;
+  const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initMarquees() {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-marquee]:not([data-ready])')) {
+      root.dataset.ready = '';
+      const layer = root.querySelector<HTMLElement>('[data-zoom-layer]');
+      const toggle = root.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
+      if (!layer) continue;
+      const zoomImg = layer.appendChild(new Image());
+      zoomImg.decoding = 'async';
+
+      // The looping copy must not add duplicate tab stops.
+      for (const el of root.querySelectorAll<HTMLElement>('.marquee-copy a, .marquee-copy button')) el.tabIndex = -1;
+
+      toggle?.addEventListener('click', () => {
+        const paused = root.toggleAttribute('data-paused');
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused ? 'Play' : 'Pause';
+      });
+
+      let timer = 0;
+      let source: HTMLImageElement | null = null;
+
+      const open = async (img: HTMLImageElement, pinned: boolean) => {
+        source = img;
+        zoomImg.src = img.currentSrc || img.src;
+        zoomImg.alt = img.alt;
+        await zoomImg.decode().catch(() => {});
+        // The pointer may have left while the image decoded.
+        if (source !== img) return;
+        layer.toggleAttribute('data-pinned', pinned);
+        layer.setAttribute('data-open', '');
+        if (reduceMotion()) return;
+        // FLIP: grow from the thumbnail's spot to the centred preview.
+        const from = img.getBoundingClientRect();
+        const to = zoomImg.getBoundingClientRect();
+        if (!to.width || !to.height) return;
+        zoomImg.animate(
+          [
+            {
+              transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`,
+            },
+            { transform: 'none' },
+          ],
+          { duration: 240, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+        );
+      };
+      const close = () => {
+        clearTimeout(timer);
+        if (!source) return;
+        source = null;
+        layer.removeAttribute('data-open');
+        layer.removeAttribute('data-pinned');
+      };
+      const zoomTarget = (e: Event) => (e.target as Element).closest<HTMLElement>('[data-zoom]');
+
+      root.addEventListener('pointerover', (e) => {
+        const btn = zoomTarget(e);
+        if (!btn || e.pointerType !== 'mouse' || layer.hasAttribute('data-pinned')) return;
+        const img = btn.querySelector('img');
+        clearTimeout(timer);
+        if (img) timer = window.setTimeout(() => open(img, false), HOVER_DELAY);
+      });
+      root.addEventListener('pointerout', (e) => {
+        const btn = zoomTarget(e);
+        if (!btn || btn.contains(e.relatedTarget as Node | null) || layer.hasAttribute('data-pinned')) return;
+        close();
+      });
+      root.addEventListener('click', (e) => {
+        const btn = zoomTarget(e);
+        const img = btn?.querySelector('img');
+        if (!img) return;
+        if (layer.hasAttribute('data-pinned')) close();
+        else if (source === img) layer.setAttribute('data-pinned', '');
+        else open(img, true);
+      });
+      layer.addEventListener('click', close);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') close();
+      });
+      window.addEventListener('scroll', () => source && !layer.hasAttribute('data-pinned') && close(), { passive: true });
+      document.addEventListener('astro:before-swap', close, { once: true });
+    }
+  }
+  if (document.readyState !== 'loading') initMarquees();
+  document.addEventListener('astro:page-load', initMarquees);
+</script>

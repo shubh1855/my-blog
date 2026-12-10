@@ -14,7 +14,7 @@ links:
 
 summary: >-
   Final-year Computer Science Engineering student (CGPA 8.9) working across software engineering and security.
-  Currently a Software Engineering Intern at AMS, building full-stack platforms with cloud job processing, load testing and CI/CD.
+  Currently a Software Engineer Intern at AMS, hardening a sandboxed C++ judge engine and building the contest backend and organiser tools behind a national competition.
   Builds LLM and retrieval systems and backends in Go and Python. Previously interned in SOC operations and web application testing.
   CTF Coordinator at OWASP SIES GST, leads CTF team 3301 N0T F0UND, and writes about security and Linux internals on this blog.
 
@@ -31,17 +31,17 @@ education:
     when: Expected 2027
 
 experience:
-  - role: Software Engineering Intern
+  - role: Software Engineer Intern
     org: AMS (Algorithms & Mathematics Society)
     place: Remote
     when: Oct 2026 to present
-    stack: [Next.js, React, TypeScript, Python, PostgreSQL, AWS, k6, GitHub Actions, Tauri]
-    short: Full-stack assessment and competitive programming platforms, cloud job processing, load testing and CI/CD.
+    stack: [C++, Linux, Python, FastAPI, PostgreSQL, AWS, Next.js, TypeScript, WebRTC, RAG]
+    short: Sandboxed judge engine, contest backend and organiser tools for a national competition with 1,500+ registrants.
     points:
-      - Build full-stack assessment and competitive programming platforms with Next.js, React, TypeScript, Python and PostgreSQL.
-      - Work on cloud-hosted services and asynchronous job processing with retries and failure recovery.
-      - Write load tests for concurrent usage and API performance, and maintain CI/CD with GitHub Actions and code review.
-      - Contribute to a Tauri (Rust) desktop app.
+      - Led sandbox hardening for a C++ judge engine running untrusted contestant code, isolating compilation and execution with Linux user namespaces and non-root uid mapping, and added multi-file workspace compilation. The engine graded 2,500+ submissions in a live national round.
+      - Helped build the FastAPI and PostgreSQL backend for team rounds, evaluation dispatch, absent-member substitution, multi-file submission storage and worker health heartbeats that drive autoscaling of a distributed judge pool on AWS.
+      - Co-built in-app WebRTC voice for team collaboration and a retrieval-grounded documentation assistant backed by a DeepInfra LLM, giving proctored candidates reference help and teammate audio inside a locked-down exam client.
+      - Developed the organiser control room in Next.js and TypeScript, with team draw previews, per-team benchmark trends, live team monitoring, CSV roster import with a pre-commit preview and a staff support inbox, used to run a competition with 1,500+ registrants.
   - role: Security Analyst Intern
     org: Cyber Secured India
     place: Mumbai, India (remote)
@@ -129,12 +129,16 @@ skills:
       - { name: Vulnerability assessment }
       - { name: Incident response }
       - { name: Splunk, aliases: [SIEM] }
+      - { name: Cryptography, aliases: [Crypto] }
   - group: Backend
     items:
       - { name: Python }
       - { name: Go }
       - { name: TypeScript }
-      - { name: PostgreSQL }
+      - { name: PostgreSQL, aliases: [SQL] }
+      - { name: JavaScript }
+      - { name: RabbitMQ, aliases: [Pub/Sub] }
+      - { name: FastAPI }
       - { name: Next.js }
       - { name: React }
   - group: DevOps & Systems
@@ -142,18 +146,35 @@ skills:
       - { name: AWS }
       - { name: Docker }
       - { name: GitHub Actions }
-      - { name: k6 }
+      - { name: Git }
+      - { name: Kubernetes }
       - { name: Linux, aliases: [Privilege escalation, Linux internals] }
   - group: AI
     items:
-      - { name: RAG, aliases: [Semantic search, LLM] }
+      - { name: RAG, aliases: [Semantic search, LLM, Retrieval Augmented Generation] }
       - { name: YOLOv8, aliases: [Computer vision] }
 
 certifications:
-  - { title: Google Cybersecurity Professional Certificate, issuer: Coursera }
+  - { title: Google Cybersecurity Professional Certificate, issuer: Coursera, year: '2024', verify: 'https://www.coursera.org/account/accomplishments/specialization/CQK3J8N2CQZY', image: /img/certs/google-cybersecurity.webp }
   - { title: SOC Analyst Certification, issuer: TCM Security }
   - { title: 'Governance, Risk and Compliance Certification', issuer: TCM Security }
   - { title: Network Security Associate, issuer: OPSWAT }
+  - { title: Backend Developer Path, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/36ba5432-fe49-4410-b99f-341b89d408a0', image: 'https://api.boot.dev/v1/static/certificate/36ba5432-fe49-4410-b99f-341b89d408a0' }
+  - { title: Learn Linux, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/ae27e40f-4c76-4e11-86f3-5a9cbce6f4d2', image: 'https://api.boot.dev/v1/static/certificate/ae27e40f-4c76-4e11-86f3-5a9cbce6f4d2' }
+  - { title: Learn Git, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/8f41e79d-2f9e-48cd-8c05-4eae327a3e9b', image: 'https://api.boot.dev/v1/static/certificate/8f41e79d-2f9e-48cd-8c05-4eae327a3e9b' }
+  - { title: Learn Docker, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/1ec03f0e-9f55-4074-bcbb-34568aa02727', image: 'https://api.boot.dev/v1/static/certificate/1ec03f0e-9f55-4074-bcbb-34568aa02727' }
+  - { title: Introduction to Python, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/ec780b46-1ee4-42a7-a846-e2b0fc24a51a', image: 'https://api.boot.dev/v1/static/certificate/ec780b46-1ee4-42a7-a846-e2b0fc24a51a' }
+  - { title: Learn SQL, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/e60ef3ea-68d9-4f4d-a839-725cfa3f94fd', image: 'https://api.boot.dev/v1/static/certificate/e60ef3ea-68d9-4f4d-a839-725cfa3f94fd' }
+  - { title: Learn Git 2, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/708f1c5b-e521-4e96-a6db-48eeaa1a532b', image: 'https://api.boot.dev/v1/static/certificate/708f1c5b-e521-4e96-a6db-48eeaa1a532b' }
+  - { title: Learn Kubernetes, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/a29aaa9c-1e0e-4465-94df-30322f0b470d', image: 'https://api.boot.dev/v1/static/certificate/a29aaa9c-1e0e-4465-94df-30322f0b470d' }
+  - { title: Learn Go, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/5f1e7f5b-582c-408e-be0c-4a12d09c728f', image: 'https://api.boot.dev/v1/static/certificate/5f1e7f5b-582c-408e-be0c-4a12d09c728f' }
+  - { title: Learn JavaScript, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/51dc4652-c2b2-4c2a-b497-c1a778d683fb', image: 'https://api.boot.dev/v1/static/certificate/51dc4652-c2b2-4c2a-b497-c1a778d683fb' }
+  - { title: Learn TypeScript, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/6cee5ead-b127-4ea6-92e9-4182f88fd99e', image: 'https://api.boot.dev/v1/static/certificate/6cee5ead-b127-4ea6-92e9-4182f88fd99e' }
+  - { title: 'Learn CI/CD with GitHub Actions, Docker and Go', issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/e0bbf51c-387a-4338-ad01-6359398c96ae', image: 'https://api.boot.dev/v1/static/certificate/e0bbf51c-387a-4338-ad01-6359398c96ae' }
+  - { title: Learn Cryptography in Go, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/db2c1b7d-990e-42e6-bb2c-28d4a4ce068b', image: 'https://api.boot.dev/v1/static/certificate/db2c1b7d-990e-42e6-bb2c-28d4a4ce068b' }
+  - { title: Learn AWS, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/2146095e-b6af-4ae5-81c5-5ab5b3588f45', image: 'https://api.boot.dev/v1/static/certificate/2146095e-b6af-4ae5-81c5-5ab5b3588f45' }
+  - { title: Learn Retrieval Augmented Generation, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/39418bf3-afa4-446c-975f-78e256e6e57e', image: 'https://api.boot.dev/v1/static/certificate/39418bf3-afa4-446c-975f-78e256e6e57e' }
+  - { title: Learn Pub/Sub in RabbitMQ and Go, issuer: Boot.dev, verify: 'https://www.boot.dev/certificates/65362575-c1a2-49e3-acc0-2199a77fefd4', image: 'https://api.boot.dev/v1/static/certificate/65362575-c1a2-49e3-acc0-2199a77fefd4' }
 
 achievements:
   - { rank: 5th, event: BSides Mumbai CTF, year: '2026' }
@@ -172,6 +193,6 @@ community:
 now:
   updated: 2026-12
   items:
-    - { label: Working, text: Software Engineering Intern at AMS }
+    - { label: Working, text: Software Engineer Intern at AMS }
     - { label: Writing, text: 'Linux Privilege Internals, part 4' }
     - { label: Learning, text: 'eBPF with libbpf and CO-RE, nftables' }

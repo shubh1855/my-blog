@@ -53,7 +53,7 @@
 %----------SUMMARY----------
 \section{Summary}
 {\small
-Final-year Computer Science Engineering student (CGPA 8.9) with a dual focus on software engineering and security. Software Engineering Intern at AMS, working on Python and Next.js services backed by PostgreSQL, with queue-based job processing on AWS, k6 load tests, and CI/CD. Builds LLM and retrieval systems, including a RAG search engine with hybrid retrieval and evaluation and a tool-calling agent, as well as backends in Go and Python. Completed security internships in SOC operations and web application testing. CTF Coordinator at OWASP SIES GST, leads CTF team 3301 N0T F0UND, placed 5th at BSides Mumbai CTF 2026, and writes about security and Linux internals at shubhsec.dev.
+Final-year Computer Science Engineering student (CGPA 8.9) with a dual focus on software engineering and security. Software Engineer Intern at AMS, hardening a sandboxed C++ judge engine and building the FastAPI, PostgreSQL, and Next.js systems behind a national competition with 1,500+ registrants. Builds LLM and retrieval systems, including a RAG search engine with hybrid retrieval and evaluation and a tool-calling agent, as well as backends in Go and Python. Completed security internships in SOC operations and web application testing. CTF Coordinator at OWASP SIES GST, leads CTF team 3301 N0T F0UND, placed 5th at BSides Mumbai CTF 2026, and writes about security and Linux internals at shubhsec.dev.
 }
 
 %----------EDUCATION----------
@@ -68,16 +68,13 @@ Final-year Computer Science Engineering student (CGPA 8.9) with a dual focus on 
 
 \noindent\begin{minipage}{\textwidth}
 \resumeSubheading
-{Software Engineering Intern}{Remote}
+{Software Engineer Intern}{Remote}
 {AMS - Algorithms \& Mathematics Society}{Oct 2026 -- Present}
 \begin{itemize}
-\resumeItem{Developed full-stack assessment and competitive programming platforms using Next.js, React, JavaScript, TypeScript, Python, and PostgreSQL, including contest workflows, submission management, and administrative dashboards.}
-\resumeItem{Worked with AWS EC2, Lightsail, Lambda, S3, and SQS (Simple Queue Service) for application hosting, serverless processing, artifact storage, and asynchronous submission evaluation.}
-\resumeItem{Built reliable job-processing workflows with queue-based execution, bounded retries, duplicate prevention, and failure recovery.}
-\resumeItem{Developed k6 load tests to evaluate concurrent usage, API response times, and error rates across assessment and support workflows.}
-\resumeItem{Strengthened application security through authentication, access controls, database row-level security, rate limiting, secret management, and isolated execution of submitted code.}
-\resumeItem{Maintained repositories within the AMS GitHub organization, using pull requests, code reviews, and GitHub Actions CI/CD to automate testing, build validation, and release packaging.}
-\resumeItem{Worked on a Tauri (Rust) desktop app and used agentic coding tools such as Codex in daily development.}
+\resumeItem{Led sandbox hardening for a C++ judge engine running untrusted contestant code, containing compilation and execution behind Linux user namespaces with non-root UID mapping, and added multi-file workspace compilation; the engine graded 2,500+ submissions during a live national round.}
+\resumeItem{Helped develop the FastAPI and PostgreSQL backend covering team rounds, evaluation dispatch, absent-member substitution, multi-file submission storage, and worker-fleet health heartbeats driving autoscaling of a distributed judge pool on AWS.}
+\resumeItem{Co-built the in-app WebRTC voice layer for team collaboration and a retrieval-grounded documentation assistant backed by a DeepInfra LLM, giving proctored candidates reference help and teammate audio inside a locked-down exam client.}
+\resumeItem{Developed the organiser control room in Next.js and TypeScript: team draw previews, per-team benchmark trends, live team monitoring, CSV roster import with pre-commit preview, and a staff support inbox, used to run a competition with 1,500+ registrants.}
 \end{itemize}
 \end{minipage}\par\vspace{4pt}
 
@@ -247,10 +244,10 @@ Final-year Computer Science Engineering student (CGPA 8.9) with a dual focus on 
 \textbf{CTF and Offensive Security:} Web exploitation, SQL injection, SSRF, broken access control (BOLA), privilege escalation, forensics, cryptography, reverse engineering, LLM application abuse \\[2pt]
 \textbf{Security Tools:} Burp Suite, OWASP ZAP, Nmap, Wireshark, Kali Linux, bpftrace \\[2pt]
 \textbf{AI/ML and LLMs:} LLM APIs (Claude, Gemini, OpenRouter, Ollama), RAG, Tool-Calling Agents, Prompt Engineering, LLM Evaluation (golden datasets, Precision@K, Recall@K, F1), Sentence Transformers, CLIP, BM25, Hybrid Search, Reciprocal Rank Fusion, YOLOv8, DeepSORT, Computer Vision \\[2pt]
-\textbf{Backend and Databases:} REST APIs, JWT authentication, PostgreSQL, SQLite, SQLAlchemy, SQLC, Goose migrations, queue-based processing (SQS) \\[2pt]
-\textbf{Frameworks and Libraries:} Next.js, React, Vue.js, Astro, Node.js, Express.js, Flask, Django, Streamlit, PyTorch, OpenCV, Tauri \\[2pt]
-\textbf{Cloud and DevOps:} AWS (EC2, Lightsail, Lambda, S3, SQS, CloudFront), Docker, GitHub Actions (CI/CD), k6 load testing, Git, Linux, Unix, macOS \\[2pt]
-\textbf{Systems and Internals:} Linux privilege model (DAC, SUID and SGID, capabilities), Unix domain sockets and IPC, LD\_AUDIT, eBPF (bpftrace; learning BCC and libbpf/CO-RE), learning netfilter and nftables \\[2pt]
+\textbf{Backend and Databases:} REST APIs, FastAPI, JWT authentication, PostgreSQL, SQLite, SQLAlchemy, SQLC, Goose migrations, queue-based processing (SQS), Pub/Sub with RabbitMQ \\[2pt]
+\textbf{Frameworks and Libraries:} Next.js, React, Vue.js, Astro, Node.js, Express.js, Flask, Django, Streamlit, PyTorch, OpenCV, WebRTC, Tauri \\[2pt]
+\textbf{Cloud and DevOps:} AWS (EC2, Lightsail, Lambda, S3, SQS, CloudFront), Docker, Kubernetes, GitHub Actions (CI/CD), k6 load testing, Git, Linux, Unix, macOS \\[2pt]
+\textbf{Systems and Internals:} Linux privilege model (DAC, SUID and SGID, capabilities), sandboxing with Linux user namespaces, Unix domain sockets and IPC, LD\_AUDIT, eBPF (bpftrace; learning BCC and libbpf/CO-RE), learning netfilter and nftables \\[2pt]
 \textbf{Professional:} Technical writing, security research, CTF challenge design, code review, open source collaboration
 \end{minipage}\par\vspace{4pt}
 
@@ -258,10 +255,11 @@ Final-year Computer Science Engineering student (CGPA 8.9) with a dual focus on 
 \section{Certifications}
 
 \begin{itemize}
-\resumeItem{Google Cybersecurity Professional Certificate, Coursera}
+\resumeItem{Google Cybersecurity Professional Certificate, Coursera (2024) \href{https://www.coursera.org/account/accomplishments/specialization/CQK3J8N2CQZY}{[Verify]}}
 \resumeItem{Security Operations Center (SOC) Analyst Certification, TCM Security}
 \resumeItem{Governance, Risk, and Compliance (GRC) Certification, TCM Security}
 \resumeItem{Network Security Associate (NSA) Certification, OPSWAT}
+\resumeItem{Backend Developer Path, Boot.dev \href{https://www.boot.dev/certificates/36ba5432-fe49-4410-b99f-341b89d408a0}{[Verify]}, including courses in Go, Python, JavaScript, TypeScript, SQL, Git (two courses), Linux, Docker, Kubernetes, AWS, CI/CD with GitHub Actions, Cryptography in Go, Pub/Sub with RabbitMQ, and Retrieval Augmented Generation}
 \end{itemize}
 
 %----------ACHIEVEMENTS----------

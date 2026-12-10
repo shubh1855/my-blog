@@ -18,6 +18,20 @@ describe('skillEvidence', () => {
     assert.equal(e.posts.length, 1);
     assert.ok(hasEvidence(e));
   });
+  it('matches certificate titles on whole words only', () => {
+    const certs = [
+      { title: 'Learn Go', issuer: 'Boot.dev', verify: 'v' },
+      { title: 'Google Cybersecurity Professional Certificate', issuer: 'Coursera' },
+      { title: 'Learn Pub/Sub in RabbitMQ and Go', issuer: 'Boot.dev' },
+    ];
+    const e = skillEvidence({ name: 'Go' }, [], [], [], certs);
+    assert.deepEqual(
+      e.certs.map((c) => c.title),
+      ['Learn Go', 'Learn Pub/Sub in RabbitMQ and Go'],
+    );
+    assert.ok(hasEvidence(e));
+    assert.equal(skillEvidence({ name: 'Next.js' }, [], [], [], [{ title: 'Learn Nextxjs', issuer: 'x' }]).certs.length, 0);
+  });
   it('reports no evidence', () => {
     assert.ok(!hasEvidence(skillEvidence({ name: 'Go' }, jobs, projects, posts)));
   });
